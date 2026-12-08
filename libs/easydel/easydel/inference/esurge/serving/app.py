@@ -38,7 +38,7 @@ FRONT_STABLE_S = 300.0
 """A front that ran this long before exiting is restarted without backoff growth."""
 FRONT_MAX_BACKOFF_S = 60.0
 """Longest wait between restarts of a front that keeps exiting."""
-FRONT_PROCESSES = 8
+FRONT_PROCESSES = 12
 """Front processes replica 0's leader starts. They share the endpoint port (SO_REUSEPORT, the kernel spreads
 connections) and each routes over every replica, so HTTP, routing and streaming are not bound to one interpreter."""
 REPLICA_ATTACH_INTERVAL_S = 5.0
