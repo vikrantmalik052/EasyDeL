@@ -1366,6 +1366,9 @@ class eSurgeApiServer(BaseInferenceApiServer, AuthEndpointsMixin, AnthropicEndpo
             poll_interval_s: Seconds between disconnect probes.
         """
 
+        import os as _vk_os  # vk FRONT_RAW: flag file -> poll for client disconnect once a second, not 10x
+        if _vk_os.path.exists("/home/erfan/inkling/prod/FRONT_RAW"):
+            poll_interval_s = max(poll_interval_s, 1.0)
         target_ids = [request_id] if isinstance(request_id, str) else list(request_id)
         disconnect_logged = False
 

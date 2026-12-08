@@ -599,6 +599,9 @@ def _replica_connector(config: ServingConfig, token: str) -> tp.Callable[[str], 
     """Open a request-plane client to one replica leader; raises ``RequestPlaneUnavailable`` while it is not up."""
     # The front renders every reply itself, so it runs the same tool/reasoning parsers the engines would.
     parsing = dict(config.esurge.get("parsing") or {})
+    import os as _vk_os  # vk FRONT_RAW: flag file -> fronts return raw text (no tool/reasoning parsing; "" = no parser class)
+    if _vk_os.path.exists("/home/erfan/inkling/prod/FRONT_RAW"):
+        parsing = {"tool_parser": "", "reasoning_parser": ""}
     model_type = _served_model_type(config)
     return make_replica_connector(
         control_port=config.coordination.control_port,
